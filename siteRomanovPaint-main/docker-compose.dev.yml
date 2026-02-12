@@ -1,0 +1,14 @@
+services:
+  romanov-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: romanov-backend:dev 
+    container_name: romanov-dev-container
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app 
+    environment:
+      - DJANGO_ENV=development
+    command: python manage.py runserver 0.0.0.0:8000

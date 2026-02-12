@@ -1,0 +1,15 @@
+services:
+  romanov-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: romanov-backend:prod
+    container_name: romanov-prod-container
+    ports:
+      - "8001:8001"
+    environment:
+      - DJANGO_ENV=production
+    command: >
+      sh -c "python manage.py migrate &&
+              python manage.py collectstatic --noinput &&
+              gunicorn core.wsgi:application --bind 0.0.0.0:8001"

@@ -1,0 +1,25 @@
+{
+  "short_name": "RomanovPaint",
+  "name": "RomanovPaint - Новостной сайт",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png", 
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1976d2",
+  "background_color": "#e3f2fd"
+}

@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+LABEL version="production"
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt gunicorn
+
+COPY . .
+
+RUN mkdir -p staticfiles media logs frontend/build
+
+EXPOSE 8001
+
+CMD ["gunicorn", "core.wsgi:application", "--bind", "0.0.0.0:8001"]
